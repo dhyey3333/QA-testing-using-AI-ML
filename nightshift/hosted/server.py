@@ -56,7 +56,7 @@ CONTENT_TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; c
                  ".css": "text/css; charset=utf-8", ".json": "application/json", ".jpg": "image/jpeg",
                  ".png": "image/png", ".svg": "image/svg+xml", ".webm": "video/webm", ".zip": "application/zip",
                  ".md": "text/plain; charset=utf-8", ".log": "text/plain; charset=utf-8",
-                 ".csv": "text/csv; charset=utf-8", ".xml": "application/xml",
+                 ".csv": "text/csv; charset=utf-8", ".xml": "application/xml", ".woff2": "font/woff2",
                  ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
 # The app's own pages load nothing from anywhere else.
 APP_CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "

@@ -3,6 +3,7 @@ and a client report for every run. Plus the model client's patience with a busy 
 
 import json
 import os
+import re
 import sqlite3
 import sys
 import threading
@@ -74,6 +75,18 @@ def test_everything_needs_a_login(hosted):
     assert anonymous.get("/api/projects").status_code == 401
     assert anonymous.get("/files/acme/1/output.log").status_code == 401
     assert anonymous.get("/").status_code == 200  # the login page itself
+
+
+def test_the_app_serves_its_own_fonts_so_the_page_policy_never_has_to_allow_another_site(hosted):
+    anonymous = client(hosted)
+    css = anonymous.get("/static/app.css").text
+    fonts = re.findall(r'url\("(fonts/[^"]+\.woff2)"\)', css)
+    assert len(fonts) == 2 and "googleapis" not in css and "http" not in "".join(fonts)
+    for font in fonts:
+        response = anonymous.get(f"/static/{font}")
+        assert response.status_code == 200 and response.headers["content-type"] == "font/woff2"
+        assert response.content[:4] == b"wOF2" and "font-src" not in response.headers["content-security-policy"]
+    assert anonymous.get("/static/fonts/OFL.txt").status_code == 200  # the font licence ships with the fonts
 
 
 def test_changes_need_the_header_and_this_sites_origin(hosted):

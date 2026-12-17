@@ -18,14 +18,12 @@ const lines = (text) => esc(text).replace(/\n/g, "&#10;");  // a newline inside 
 
 // --- icons (24 px line icons, drawn with currentColor) --------------------------------------
 const PATHS = {
-  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   play: '<path d="M7 4.5v15l12-7.5z"/>',
   stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
-  sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="M16 8l-2 6-6 2 2-6z"/>',
   upload: '<path d="M12 15V3M7 8l5-5 5 5M5 21h14"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
@@ -57,7 +55,10 @@ const PATHS = {
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
   activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
 };
-const icon = (name, cls = "") => `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name] || ""}</svg>`;
+// The logo: the website's filled crescent in one flat colour, and its headline on the login screens.
+const LOGO = '<span class="logo-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>';
+const HEADLINE = "Regression testing that runs itself, every night";
+const icon = (name, cls = "") => `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name] || ""}</svg>`;
 
 // --- small pieces ---------------------------------------------------------------------------
 const TARGETS = { chrome: ["Chrome", "monitor"], firefox: ["Firefox", "monitor"], safari: ["Safari", "monitor"],
@@ -93,14 +94,14 @@ function runTone(run) {
   if (run.errors) return "warn";
   return "ok";
 }
-const TONE_ICON = { ok: "check", bad: "x", warn: "alert", block: "ban", run: "loader", info: "sparkles", off: "stop" };
+const TONE_ICON = { ok: "check", bad: "x", warn: "alert", block: "ban", run: "loader", info: "compass", off: "stop" };
 const statusIcon = (tone) => `<span class="status-icon ${tone}">${icon(TONE_ICON[tone] || "clock", `${tone} ${tone === "run" ? "spin" : ""}`)}</span>`;
 const RUN_LABEL = { queued: "Queued", running: "Running", done: "Done", failed: "Didn't finish", stopped: "Stopped" };
 function runPill(run) {
   const tone = runTone(run);
   const label = ["queued", "running", "stopped", "failed"].includes(run.status) ? RUN_LABEL[run.status]
     : { ok: "All passed", bad: "Bugs found", warn: "Needs a look", block: "Blocked", info: "Done" }[tone];
-  return `<span class="pill ${tone === "info" ? "run" : tone}">${label}</span>`;
+  return `<span class="pill ${tone === "info" ? "off" : tone}">${label}</span>`;
 }
 const VERDICT = { pass: ["ok", "Passed"], fail: ["bad", "Failed"], flaky: ["warn", "Flaky"], error: ["block", "Couldn't finish"] };
 
@@ -114,8 +115,8 @@ function resultBar(run) {
 function countsLine(run) {
   if (["queued", "running"].includes(run.status)) return `<span class="run">${run.status === "queued" ? "Waiting to start…" : "Running…"}</span>`;
   if (run.status !== "done" || ["explore", "generate"].includes(run.trigger)) return `<span class="muted">${esc(run.message || "")}</span>`;
-  const parts = [[run.passed, "passed", "ok"], [run.failed, "failed", "bad"], [run.flaky, "flaky", "warn"], [run.errors, "couldn't finish", "block"]]
-    .filter(([n]) => n).map(([n, word, cls]) => `<span class="${cls}">${n} ${word}</span>`);
+  const parts = [[run.passed, "passed", ""], [run.failed, "failed", "bad"], [run.flaky, "flaky", "warn"], [run.errors, "couldn't finish", "block"]]
+    .filter(([n]) => n).map(([n, word, cls]) => `<span${cls ? ` class="${cls}"` : ""}>${n} ${word}</span>`);
   return parts.join("") || '<span class="muted">No tests ran</span>';
 }
 function historyStrip(history) {
@@ -137,6 +138,21 @@ function testName(spec, several) {
 }
 const linkButton = (href, label, name) => (href
   ? `<a class="btn ghost small" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(label)}">${icon(name)}<span class="hide-sm">${esc(label)}</span></a>` : "");
+
+// "TEST_OUTDATED" -> "Test outdated"
+const sentence = (value) => { const s = String(value).replace(/_/g, " ").toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); };
+// Words the judge quoted from the page get the highlighter, the mark the website uses for proof. Curly or straight double
+// quotes, or single quotes that open after a space (so an apostrophe in "doesn't" never starts one).
+const QUOTED = /\u201c([^\u201d\n]{1,200})\u201d|"([^"\n]{1,200})"|(?<=^|[\s(])'([^'\n]{1,120})'(?=[\s.,;:!?)]|$)/g;
+function evidence(text) {
+  const raw = String(text ?? "");
+  let out = "", last = 0;
+  for (const m of raw.matchAll(QUOTED)) {
+    out += `${esc(raw.slice(last, m.index))}<span class="q">${esc(m[1] ?? m[2] ?? m[3])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(raw.slice(last));
+}
 
 function toast(message, tone = "") {
   const box = document.createElement("div");
@@ -212,7 +228,7 @@ async function renderSide(active) {
     ...(me.owner ? [["#/workspaces", "layers", "Workspaces", "workspaces"]] : []), ["#/account", "user", "Account", "account"],
     ["#/help", "report", "Help", "help"]];
   side.innerHTML = `
-    <a href="#/" class="logo"><span class="logo-mark">${icon("moon")}</span><span class="word">Nightshift QA</span></a>
+    <a href="#/" class="logo">${LOGO}<span class="word">Nightshift QA</span></a>
     <div class="side-ws" title="Your workspace">${esc(workspace?.name || "")}</div>
     <nav class="side-nav">${nav.map(([href, ic, label, key]) => `<a href="${href}" class="${active === key ? "on" : ""}">${icon(ic)}<span class="word">${label}</span></a>`).join("")}</nav>
     <div class="side-label">Clients</div>
@@ -236,8 +252,8 @@ function loginPage() {
   view.innerHTML = `
     <div class="auth">
       <div class="auth-brand">
-        <div class="logo"><span class="logo-mark">${icon("moon")}</span>Nightshift QA</div>
-        <h1>AI regression testing your clients can trust.</h1>
+        <div class="logo">${LOGO}Nightshift QA</div>
+        <h1>${HEADLINE}</h1>
         <ul class="proof">
           <li>${icon("check")} Plain-English tests, run every night in a real browser</li>
           <li>${icon("check")} Every pass proven by a quote from the page</li>
@@ -247,7 +263,7 @@ function loginPage() {
       </div>
       <div class="auth-form">
         <form class="card stack" id="login">
-          <div><h2>Welcome back</h2><p class="muted">Log in to your agency's workspace.</p></div>
+          <div><h2>Log in</h2><p class="muted">Your agency's workspace</p></div>
           <label>Email <input name="email" type="email" autocomplete="username" required autofocus></label>
           <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
           <label id="code-field" hidden>Code from your authenticator app
@@ -288,8 +304,8 @@ async function resetPage(resetToken) {
   const shell = (inner) => `
     <div class="auth">
       <div class="auth-brand">
-        <div class="logo"><span class="logo-mark">${icon("moon")}</span>Nightshift QA</div>
-        <h1>AI regression testing your clients can trust.</h1>
+        <div class="logo">${LOGO}Nightshift QA</div>
+        <h1>${HEADLINE}</h1>
       </div>
       <div class="auth-form">${inner}</div>
     </div>`;
@@ -322,8 +338,8 @@ async function joinPage(inviteToken) {
   const shell = (inner) => `
     <div class="auth">
       <div class="auth-brand">
-        <div class="logo"><span class="logo-mark">${icon("moon")}</span>Nightshift QA</div>
-        <h1>AI regression testing your clients can trust.</h1>
+        <div class="logo">${LOGO}Nightshift QA</div>
+        <h1>${HEADLINE}</h1>
         <ul class="proof">
           <li>${icon("check")} Plain-English tests, run every night in a real browser</li>
           <li>${icon("check")} Every pass proven by a quote from the page</li>
@@ -397,10 +413,10 @@ function gettingStarted(team) {
   if (done === steps.length) return "";
   return `
     <div class="card stack start-card">
-      <div class="card-head">${icon("sparkles")}<h3>Getting started</h3><span class="pill run">${done} of ${steps.length} done</span>
+      <div class="card-head">${icon("list")}<h3>Getting started</h3><span class="meta">${done} of ${steps.length} done</span>
         <button type="button" class="ghost small" id="hide-start" title="Hide this list">${icon("x")}</button></div>
       <ol class="start-steps">${steps.map(([ok, text, href, id]) => `
-        <li class="${ok ? "done" : ""}">${statusIcon(ok ? "ok" : "off")}
+        <li class="${ok ? "done" : ""}"><span class="step-mark ${ok ? "done" : ""}">${ok ? icon("check") : ""}</span>
           ${ok ? `<span>${esc(text)}</span>` : `<a href="${href}" ${id ? `data-open="${id}"` : ""}>${esc(text)}</a>`}</li>`).join("")}</ol>
       <p class="muted small">New to Nightshift? <a href="#/help">Read the two-minute guide</a>.</p>
     </div>`;
@@ -423,7 +439,7 @@ async function projectsPage() {
       <div class="chips"><span class="chip">${icon("calendar")}${p.nightly ? `Nightly ${esc(p.nightly)}` : "No schedule"}</span>${targetChips(p.targets)}</div>
       <div class="last">
         ${last ? `${resultBar(last)}<div class="last-line"><div class="counts">${countsLine(last)}</div>
-          <span class="muted" title="${esc(fullTime(last.queued))}">${esc(ago(last.queued))}</span></div>` : '<div class="muted small">Add tests, then run them or schedule a nightly run.</div>'}
+          <span class="muted" title="${esc(fullTime(last.queued))}">${esc(ago(last.queued))}</span></div>` : '<div class="muted small">Add tests, then run them or schedule a nightly run</div>'}
       </div>
       ${historyStrip(p.history)}
     </a>`;
@@ -432,7 +448,7 @@ async function projectsPage() {
   if (stale(token)) return;
   view.innerHTML = `
     <div class="page-head">
-      <div><h1>Clients</h1><div class="sub">One project per client: its tests, a nightly run, and a report you can send.</div></div>
+      <div><h1>Clients</h1><div class="sub">One project per client: its tests, a nightly run, and a report you can send</div></div>
       ${me.admin ? `<div class="head-actions"><button type="button" id="new-client">${icon("plus")}New client</button></div>` : ""}
     </div>
     ${gettingStarted(team)}
@@ -449,7 +465,7 @@ async function projectsPage() {
     </form>
     ${cards ? `<div class="grid">${cards}</div>` : `
     <div class="card empty">${icon("layers")}<h3>No clients yet</h3>
-      <p>Each client gets its own tests, nightly schedule and branded reports.</p>
+      <p>Each client gets its own tests, nightly schedule and branded reports</p>
       ${me.admin ? `<div class="actions"><button type="button" id="new-client-empty">${icon("plus")}Add your first client</button></div>` : ""}</div>`}`;
   const form = document.getElementById("new-project");
   const open = () => { form.hidden = false; form.elements.client.focus(); };
@@ -531,8 +547,8 @@ function runsTab(section, slug, data, busy) {
       </form>
     </details>
     ${rows ? `<div class="table-wrap"><table><thead><tr><th></th><th>Run</th><th class="hide-sm">Results</th><th>When</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
-      : `<div class="card empty">${icon("play")}<h3>No runs yet</h3><p>${data.specs.length ? "Press Run now, or set a nightly time in Settings." : "Add tests on the Tests tab, or explore a website above."}</p></div>`}
-    ${data.keep_runs ? `<p class="muted small">The newest ${data.keep_runs} runs keep their screenshots and reports; older ones keep only their summary.</p>` : ""}`;
+      : `<div class="card empty">${icon("play")}<h3>No runs yet</h3><p>${data.specs.length ? "Press Run now, or set a nightly time in Settings" : "Add tests on the Tests tab, or explore a website above"}</p></div>`}
+    ${data.keep_runs ? `<p class="muted small">The newest ${data.keep_runs} runs keep their screenshots and reports; older ones keep only their summary</p>` : ""}`;
   section.querySelectorAll("tr.click").forEach((row) => row.addEventListener("click", (event) => {
     if (!event.target.closest("a")) location.hash = row.dataset.href;
   }));
@@ -562,9 +578,9 @@ async function runDetail(section, slug, id) {
     return `
     <tr>
       <td class="status">${statusIcon(visualBad && t.verdict === "pass" ? "warn" : tone)}</td>
-      <td><div class="cell-title">${testName(t.spec, several)}</div>
-        <div class="muted small">${label}${t.category && t.verdict !== "pass" ? ` · ${esc(t.category)}` : ""}${t.mode === "replay" ? " · replayed, no AI" : ""}</div></td>
-      <td><div class="cause">${t.cause ? esc(t.cause) : t.verdict === "pass" ? '<span class="muted">Every expected result was proven on the page.</span>' : esc(t.reason)}</div>
+      <td class="test"><div class="cell-title">${testName(t.spec, several)}</div>
+        <div class="muted small">${label}${t.category && t.verdict !== "pass" && sentence(t.category) !== label ? ` · ${esc(sentence(t.category))}` : ""}${t.mode === "replay" ? " · replayed, no AI" : ""}</div></td>
+      <td><div class="cause">${t.cause ? evidence(t.cause) : t.verdict === "pass" ? '<span class="muted">Every expected result was proven on the page</span>' : evidence(t.reason)}</div>
         ${t.visual.status ? `<div class="visual-line ${visualBad ? "bad" : ""}">${icon("eye")}${esc(VISUAL[t.visual.status] || t.visual.status)}${t.visual.what && t.visual.status !== "visual bug" ? `: ${esc(t.visual.what)}` : ""}
           ${t.visual.picture ? `<a href="${esc(t.visual.picture)}" target="_blank" rel="noopener">compare</a>` : ""}</div>` : ""}</td>
       <td class="narrow"><div class="links">${linkButton(t.links.report, "Report", "file")}${linkButton(t.links.bug, "Bug report", "alert")}</div></td>
@@ -578,7 +594,7 @@ async function runDetail(section, slug, id) {
       <div class="head-actions">${r.links.client_report ? `<a class="btn" href="${esc(r.links.client_report)}" target="_blank" rel="noopener">${icon("report")}Client report</a>` : ""}
         ${linkButton(r.links.report, "Full report", "file")}${linkButton(r.links.findings, "Findings", "list")}${linkButton(r.links.log, "Log", "log")}</div>
     </div>
-    ${isTests && r.status === "done" ? `<div class="stats">${stat(r.passed, "Passed", "ok")}${stat(r.failed, "Failed", "bad")}${stat(r.flaky, "Flaky", "warn")}${stat(r.errors, "Couldn't finish", "block")}</div>` : ""}
+    ${isTests && r.status === "done" ? `<div class="stats">${stat(r.passed, "Passed", "")}${stat(r.failed, "Failed", "bad")}${stat(r.flaky, "Flaky", "warn")}${stat(r.errors, "Couldn't finish", "block")}</div>` : ""}
     ${isTests && d.tests.length ? `<div class="actions">
       ${changes ? `<button type="button" class="secondary" id="accept-visual">${icon("eye")}Accept the new look (${changes})</button>` : ""}
       ${d.sheet.xlsx ? `<a class="btn secondary" href="${esc(d.sheet.xlsx)}" download>${icon("file")}Test cases (Excel)</a>` : ""}
@@ -597,7 +613,7 @@ async function runDetail(section, slug, id) {
     ${d.jira ? "" : `<p class="muted small">To send findings to Jira, add under Settings → Secrets: JIRA_URL, JIRA_PROJECT, JIRA_EMAIL, JIRA_API_TOKEN.</p>`}` : ""}
     <h2>What happened</h2>
     ${rows ? `<div class="table-wrap"><table><thead><tr><th></th><th>Test</th><th>Why</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
-      : `<div class="card empty">${icon(r.trigger === "explore" ? "compass" : r.trigger === "generate" ? "sparkles" : "clock")}<h3>${
+      : `<div class="card empty">${icon(r.trigger === "explore" ? "compass" : r.trigger === "generate" ? "edit" : "clock")}<h3>${
         r.trigger === "explore" ? "An exploration has findings, not test results"
         : r.trigger === "generate" ? "Generating writes draft tests"
         : ["queued", "running"].includes(r.status) ? "Still running…" : "No test results"}</h3><p>${
@@ -619,7 +635,7 @@ async function testsTab(section, slug, data, editing) {
   const missing = data.missing.map((m) => `<li><span class="mono">${esc(m.test)}</span> needs <span class="mono">${esc(m.secret)}</span></li>`).join("");
   const drafts = data.drafts.map((d) => `
     <tr>
-      <td class="status">${statusIcon("info")}</td>
+      <td class="status"><span class="status-icon off">${icon("edit")}</span></td>
       <td><div class="cell-title">${esc(d.name)}</div>
         ${d.review.map((r) => `<div class="muted small">Check: ${esc(r)}</div>`).join("")}
         ${d.needs.length ? `<div class="warn small">Needs secrets: ${d.needs.map(esc).join(", ")}</div>` : ""}</td>
@@ -636,7 +652,7 @@ async function testsTab(section, slug, data, editing) {
     ${missing ? `<div class="card warn-card"><strong>${icon("key")} Set these secrets before running</strong> <span class="muted">(Settings → Secrets)</span><ul>${missing}</ul></div>` : ""}
     <div class="two">
       <form class="card stack" id="generate">
-        <div class="card-head">${icon("sparkles")}<h3>Generate tests with AI</h3></div>
+        <div class="card-head">${icon("edit")}<h3>Generate tests with AI</h3></div>
         <p class="muted small">It explores the site like a new user, then writes draft tests for you to review. A few minutes.</p>
         <div class="fields">
           <label>Website <input name="url" type="url" required value="${esc(data.project.base_url)}" placeholder="https://academybugs.com/"></label>
@@ -647,7 +663,7 @@ async function testsTab(section, slug, data, editing) {
         <details class="more"><summary>More options</summary>
           <label>Explore first <span class="hint">clicks it may use before writing, up to 40</span><input name="steps" type="number" min="0" max="40" value="20"></label></details>
         <p class="error" role="alert"></p>
-        <div class="actions"><button type="submit">${icon("sparkles")}Generate tests</button></div>
+        <div class="actions"><button type="submit">Generate tests</button></div>
       </form>
       <form class="card stack" id="gherkin">
         <div class="card-head">${icon("upload")}<h3>Import Cucumber tests</h3></div>
@@ -666,7 +682,7 @@ async function testsTab(section, slug, data, editing) {
     <div class="section-title"><h2>Tests <span class="count">${data.specs.length}</span></h2>
       ${name ? `<a class="btn secondary small" href="#/p/${esc(slug)}/tests">${icon("plus")}New test</a>` : ""}</div>
     ${tests ? `<div class="table-wrap"><table><tbody>${tests}</tbody></table></div>`
-      : `<div class="card empty">${icon("list")}<h3>No tests yet</h3><p>Generate some with AI above, import Cucumber features, or write one below.</p></div>`}
+      : `<div class="card empty">${icon("list")}<h3>No tests yet</h3><p>Generate some with AI above, import Cucumber features, or write one below</p></div>`}
     <form class="card stack" id="spec">
       <div class="card-head">${icon(name ? "edit" : "plus")}<h3>${draft ? `Review draft: ${esc(name)}` : name ? `Edit: ${esc(name)}` : "Write a test"}</h3></div>
       <div class="fields">
@@ -848,14 +864,14 @@ async function usersPage(made) {
   const [{ users }, { invites }] = await Promise.all([api("GET", "/api/users"), api("GET", "/api/invites"), renderSide("users")]);
   if (stale(token)) return;
   const pending = invites.map((i) => `
-    <tr><td class="status">${statusIcon("info")}</td>
+    <tr><td class="status"><span class="status-icon off">${icon("clock")}</span></td>
       <td><div class="cell-title">${esc(i.note || "Invite")}</div><div class="muted small">${i.admin ? "Admin" : "Staff"} · not used yet · expires ${esc(new Date(i.expires * 1000).toLocaleDateString())}</div></td>
       <td class="narrow"><button type="button" class="ghost small" data-revoke="${i.id}" title="Cancel this invite">${icon("x")}Cancel</button></td></tr>`).join("");
   const rows = users.map((u) => `
     <tr><td class="status"><span class="avatar">${esc(initials(u.name || u.email))}</span></td>
       <td><div class="cell-title">${esc(u.name || u.email)}${u.id === me.id ? '<span class="chip">you</span>' : ""}</div><div class="muted small">${esc(u.email)}</div></td>
-      <td class="narrow"><span class="pill ${u.two_factor ? "ok" : "off"}" title="Two-factor login">${icon("shield")}${u.two_factor ? "2FA on" : "2FA off"}</span></td>
-      <td class="narrow"><span class="pill ${u.admin ? "run" : "off"}">${u.admin ? "Admin" : "Staff"}</span></td>
+      <td class="narrow"><span class="pill ${u.two_factor ? "ok" : "off"}" title="Two-factor login">${u.two_factor ? "2FA on" : "2FA off"}</span></td>
+      <td class="narrow"><span class="muted small">${u.admin ? "Admin" : "Staff"}</span></td>
       <td class="narrow">${u.id === me.id ? "" : `<div class="row-actions">
         <button type="button" class="ghost small" data-reset="${u.id}" data-who="${esc(u.name || u.email)}" title="Make a password reset link">${icon("key")}Reset link</button>
         ${u.two_factor ? `<button type="button" class="ghost small" data-tfoff="${u.id}" title="For a lost phone">${icon("shield")}Turn off 2FA</button>` : ""}
@@ -941,7 +957,7 @@ async function workspacesPage(made) {
         <div class="muted small">since ${esc(new Date(w.created).toLocaleDateString())}</div></td>
       <td class="narrow"><div class="small">${plural(w.members, "member")}</div></td>
       <td class="narrow"><div class="small">${plural(w.clients, "client")}</div></td>
-      <td class="narrow">${w.pending ? `<span class="pill run">${plural(w.pending, "invite")} open</span>` : ""}</td>
+      <td class="narrow">${w.pending ? `<span class="muted small">${plural(w.pending, "invite")} open</span>` : ""}</td>
       <td class="narrow">${w.id === me.workspace_id ? "" : `<button type="button" class="ghost small" data-delete-ws="${w.id}" data-name="${esc(w.name)}" title="Delete this agency and all its data">${icon("trash")}</button>`}</td></tr>`).join("");
   view.innerHTML = `
     <div class="page-head"><div><h1>Workspaces</h1><div class="sub">One per agency. Each sees only its own clients, tests and team.</div></div></div>
@@ -1051,7 +1067,7 @@ async function helpPage() {
     ["off", "Error · Test outdated", "The test couldn't be followed as written: the site changed, or a step is unclear. Update the test."],
   ];
   view.innerHTML = `
-    <div class="page-head"><div><h1>Help</h1><div class="sub">How to write tests that work, and how to read what comes back.</div></div></div>
+    <div class="page-head"><div><h1>Help</h1><div class="sub">How to write tests that work, and how to read what comes back</div></div></div>
     <div class="card stack help">
       <div class="card-head">${icon("edit")}<h3>Writing a test</h3></div>
       <p>A test is what a careful person would do and see, in plain English. <b>Steps</b> say what to do; <b>expected results</b> say what the page must show afterwards.</p>

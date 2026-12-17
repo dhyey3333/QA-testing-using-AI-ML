@@ -746,3 +746,22 @@ chosen) caught 2 of 2 with a clear report. What it found, and what changed (`tes
   2026-12-17), with its real Sweet Shop result (the basket total turns into "£NaN", 2 of 2 runs).
 - The stylesheet link carries a version (`site.css?v=...`): GitHub Pages lets browsers cache files for
   about 10 minutes, and new HTML with an old stylesheet renders broken.
+
+## D63. The logged-in app matches the website
+
+- The hosted app had the same generated look the website had: a gradient logo tile, six status colours
+  (green, red, orange, purple, blue, indigo) on pills, icons, bars and rainbow run-history squares, indigo on
+  every avatar and card icon, uppercase table headers, shadows on every card and a sparkle on "Getting
+  started". It was redesigned on 2026-12-18 (an unslop pass); no feature, page or flow changed.
+- The website's ink in the sidebar and login screen, a light grey page, one flat indigo for the main
+  button, the selection and live runs. Status colour only means something: green passed, red bug, amber
+  flaky; couldn't-finish, stopped and no-runs are grey. In bars and run history a pass is grey too, so a
+  failure is the only colour on a client card.
+- Pills became a dot and a word; schedule, browsers and address became quiet meta text; field hints moved
+  under their inputs so the inputs in a row line up.
+- The website's highlighter marks the words a failure reason quotes from the page (`evidence()` in app.js:
+  curly or straight double quotes, or single quotes that open after a space, so an apostrophe never starts
+  one). The quoted text is escaped like the rest.
+- Geist and Geist Mono (SIL Open Font License, `static/fonts/OFL.txt`) are bundled from Vercel's `geist`
+  npm package 1.10.0, two variable files of 70 KB each, served by the app itself: the page's CSP allows
+  only its own origin, and no user's IP address goes to a font service.
