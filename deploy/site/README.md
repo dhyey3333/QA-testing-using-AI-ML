@@ -10,6 +10,15 @@ loads fast and search engines read every word. It is hosted free on GitHub Pages
 python -m http.server 8095 --directory site
 ```
 
+## Changing the stylesheet
+
+Browsers keep `site.css` for about 10 minutes after a visit. When it changes, bump the `?v=` date on
+the stylesheet link in every page, or returning visitors see the new HTML with the old styles:
+
+```
+sed -i 's|site.css?v=[0-9-]*|site.css?v=YYYY-MM-DD|' site/*.html site/*/*.html
+```
+
 ## Before the first publish
 
 Two links are placeholders until they exist:

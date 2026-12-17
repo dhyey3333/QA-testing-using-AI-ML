@@ -729,3 +729,20 @@ chosen) caught 2 of 2 with a clear report. What it found, and what changed (`tes
   10.00, but on that page the 4B judge quotes a run of numbers that aren't there ("33", "36.00", "37.00" ...,
   3 of 3 replays), so the quote check refuses and the test still fails. The reading is fixed; the false alarm
   on that page is not, with the 4B model. The free cloud model now asks for credits, so it was not tried.
+
+## D62. The website looks like the product it sells
+
+- The site had the look of a generated landing page: purple-to-blue gradient text in the headline, colour
+  washes behind the hero, a gradient logo tile, a pill badge, capitalised labels and four sections of equal
+  cards. It was redesigned on 2026-12-18 (a pass with the unslop skill); sections, order and wording stayed.
+- One ink-tinted grey ramp and one accent, the app's indigo, used flat and rarely, so the site and the app
+  screenshots read as one product. Geist and Geist Mono from Google Fonts at weights 400-500; the privacy page
+  now says Google receives visitors' IP addresses when the font loads.
+- The hero shows what the product produces instead of a screenshot: a run report built in HTML, where each
+  pass carries the page text it was proven with, marked like a highlighter on a printout. That mark is used
+  only where a quote or piece of evidence appears (the report, the bugs found, the agent-skill example).
+  The failing total in it is the real practice-shop bug listed under "Found in the wild".
+- New section: the free agent skill on Agensi (https://agensi.io/skills/qa, live and security-approved on
+  2026-12-17), with its real Sweet Shop result (the basket total turns into "£NaN", 2 of 2 runs).
+- The stylesheet link carries a version (`site.css?v=...`): GitHub Pages lets browsers cache files for
+  about 10 minutes, and new HTML with an old stylesheet renders broken.
