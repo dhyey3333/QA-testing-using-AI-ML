@@ -692,3 +692,40 @@ on the demo shop.
   keystrokes, and some widgets (CURA's date-picker) only learn a value from a key going up; without it they
   wipe the value at the next click elsewhere. The retype-after-blur check stays for widgets that learn from
   key presses only.
+
+## D61. What an outside evaluation found
+An evaluation on 2026-12-16 wrote eleven specs blind on three practice sites Nightshift had never seen
+(Tricentis Demo Web Shop, Sweet Shop, Practice Software Testing), right verdicts checked by hand first.
+9 of 11 right, 0 false passes, Sweet Shop's real bug (the total reads "£NaN" once Standard Shipping is
+chosen) caught 2 of 2 with a clear report. What it found, and what changed (`tests/test_evaluation_fixes.py`):
+- A first attempt that tested nothing (the model timed out, the site did not load) and a retry that passed
+  was "flaky", and the client report listed it as a Low defect quoting `http://localhost:11434/v1`. Now the
+  passing attempt is the result, with a warning; a confirmed failure counts only the attempts that tested
+  ("failed 1 of 1 runs; 1 more could not test"). A real failure followed by a pass is still flaky.
+  (`runner._combine`)
+- A run that could not test because the tester's own model failed says so in the client report in plain
+  words ("a problem in the testing tool, not in your site"), never the model server's address.
+  (`outcome.tester_problem`, `client_report._plain`)
+- Struck-through text (a sale's old price, a finished to-do) is left out of the running page text and
+  listed on its own "[crossed out] ..." line. Read inline, "30.00 10.00" made the judge fail "the first
+  book listed costs 10.00". Text over 200 characters is left in place: a struck-through section is not a
+  price. Agent rule 9 and judge rule 11 say what the lines mean. (`observe.py`, `isStruck`)
+- The log shows every quote a check rests on, not the first. "[ok] the total is £2.50 <- "Total (GBP)""
+  read as a claim passed without its amount; the judge had also quoted "£2.50" and the code had checked it.
+  The evaluation's third finding (quotes that don't prove the value) was that misreading, not a gap.
+- Not changed: the judge missed "First name is required" on a page whose text had it (a model mistake,
+  failed 2 of 2), and the agent typed "Hello World!" when the spec said "Hello" and then filed a High
+  defect that the field "does nothing". These eleven sites are now seen: measure further fixes on a new set.
+- Benchmark, one run each on 2026-12-17, qwen3-vl:4b, retries off. Before (7246aa0): shop 22/23 caught,
+  1/13 false alarms, 1/36 tester errors (the miss was a model timeout); clinic 8/8 caught, 2/5 false alarms.
+  After: shop 22/23 caught (a different miss: the tester called add-wrong-product a step it couldn't do),
+  0/13 false alarms, 1/36 tester errors; clinic 7/8 caught, 2/5 false alarms. The clinic's miss passed on
+  real page text showing the error its test expected ("Enter a 10-digit mobile number."), so that run never
+  reached the planted bug. Neither app has struck-through text (no "[crossed out]" line was read in any run),
+  so the only change these runs exercise is the prompt sentences; one run each cannot tell that from
+  run-to-run variation, which D10's notes already show on the clinic.
+- Rechecked on the Tricentis sort-by-price page (seen): the page text now reads "Computing and Internet /
+  10.00" with the old prices on "[crossed out]" lines, and the judge said in words that the first book costs
+  10.00, but on that page the 4B judge quotes a run of numbers that aren't there ("33", "36.00", "37.00" ...,
+  3 of 3 replays), so the quote check refuses and the test still fails. The reading is fixed; the false alarm
+  on that page is not, with the 4B model. The free cloud model now asks for credits, so it was not tried.

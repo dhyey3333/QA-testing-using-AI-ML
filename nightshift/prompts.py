@@ -69,7 +69,8 @@ with one of its options; clicking it does nothing. A date or time field needs "t
 e.g. 2031-01-31 or 14:30.
 8. Use "goto" only when a step names a path on the site, like /admin/.
 9. Lines starting with "[browser says]" are the browser's validation messages: the form \
-was not sent because of that field. Pressing submit again changes nothing.
+was not sent because of that field. Pressing submit again changes nothing. Lines starting \
+with "[crossed out]" are struck-through text, such as an old price: not the current value.
 10. A cookie banner, sign-up popup or ad that covers the page is not part of the test and \
 not a bug: close it (its ×, Close, No thanks or Reject button, or press Escape) and carry on.
 11. Something you can see that has no id in ELEMENTS (a plain box or picture) can still be \
@@ -113,6 +114,9 @@ them: quote them as evidence for what a dialog said.
 10. Lines starting with "[refused]" are actions the browser refused during the test, e.g. \
 a click blocked because another element covered the button. Quote them only for an \
 expected result about something that could not be done.
+11. Lines starting with "[crossed out]" are text the page shows struck through, such as a \
+sale's old price or a finished to-do. It is not the current value: a price is the one \
+NOT crossed out. Quote them only for an expected result about what is crossed out.
 """
 
 EXPLORE_PROMPT = """\

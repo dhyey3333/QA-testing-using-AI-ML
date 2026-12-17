@@ -348,6 +348,17 @@ _OBSERVE_JS = r"""
   };
   const CONTROL = 'a[href], button, [role="button"], input[type="button"], input[type="submit"]';
   const pageWidth = document.documentElement.scrollWidth;
+  // Struck-through text is an old value: a sale's original price, a finished to-do. Read inline with the rest,
+  // "Computing and Internet 30.00 10.00" made the judge take the old price (found in an outside evaluation on a
+  // nopCommerce shop: "the first book listed costs 10.00" failed on 30.00 crossed out above 10.00). It is left out
+  // of the running text, like unseen text, and listed on its own "[crossed out]" line so it can still be quoted.
+  const struck = [];
+  const crossedOut = [];
+  const isStruck = (el, s) => {
+    if (!/line-through/.test(s.textDecorationLine || s.textDecoration || '')) return false;
+    const text = clean(el.innerText || '');
+    return text !== '' && text.length <= 200;  // a whole struck-through section is not a price
+  };
   let budget = 6000;  // elements looked at, so a huge page can't stall a step
   const markUnseen = (start) => {
     if (!start) return;
@@ -389,6 +400,12 @@ _OBSERVE_JS = r"""
         el.setAttribute('data-ns-unseen', '');
         unseen.push(el);
         el = skip();
+      } else if (isStruck(el, s)) {
+        const line = `[crossed out] ${clean(el.innerText)}`;
+        if (!crossedOut.includes(line)) crossedOut.push(line);
+        el.setAttribute('data-ns-struck', '');
+        struck.push(el);
+        el = skip();
       } else {
         el = walker.nextNode();
       }
@@ -398,9 +415,10 @@ _OBSERVE_JS = r"""
   let sheet = null;
   let text;
   try {
-    if (unseen.length && document.adoptedStyleSheets) {
+    if ((unseen.length || struck.length) && document.adoptedStyleSheets) {
       sheet = new CSSStyleSheet();
-      sheet.replaceSync('[data-ns-unseen], [data-ns-unseen] * { visibility: hidden !important; }');
+      sheet.replaceSync('[data-ns-unseen], [data-ns-unseen] *, [data-ns-struck], [data-ns-struck] * '
+                        + '{ visibility: hidden !important; }');
       document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
     }
     text = (roots.length > 1 ? renderedText(document.body) : (document.body?.innerText || ''))
@@ -408,6 +426,7 @@ _OBSERVE_JS = r"""
   } finally {
     if (sheet) document.adoptedStyleSheets = document.adoptedStyleSheets.filter((x) => x !== sheet);
     unseen.forEach((el) => el.removeAttribute('data-ns-unseen'));
+    struck.forEach((el) => el.removeAttribute('data-ns-struck'));
   }
   // The browser's own form validation ("Please include an '@'...") is a tooltip outside the
   // page, so innerText never has it. Add it as text the agent can read and the judge can quote.
@@ -452,7 +471,8 @@ _OBSERVE_JS = r"""
   for (const el of deepAll('button, input[type="submit"], input[type="button"], input[type="reset"]')) {
     if (el.disabled && isVisible(el)) fields.push(`[button] ${labelOf(el) || 'button'}: disabled`);
   }
-  const shown = fields.length ? '\n' + fields.slice(0, 40).join('\n') : '';
+  const lines = [...fields.slice(0, 40), ...crossedOut.slice(0, 20)];
+  const shown = lines.length ? '\n' + lines.join('\n') : '';
   text = text.slice(0, 20000 - shown.length) + shown;  // the page's text gives way, not the fields
   // Status boxes on the page: alerts, toasts, validation messages. Exploring checks an "it saved"
   // report against the ones that appeared after the last action (explore.py).

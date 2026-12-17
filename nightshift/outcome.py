@@ -39,6 +39,14 @@ _ENV_PAGE = re.compile(
     re.IGNORECASE,
 )
 _ENV_REASON = re.compile(r"net::ERR_|page\.goto:|model call failed|judge call failed|unusable replies", re.IGNORECASE)
+# The subset that is the tester's own fault: its model could not be reached or answered nonsense.
+_TESTER_REASON = re.compile(r"model call failed|judge call failed|unusable replies", re.IGNORECASE)
+
+
+def tester_problem(result: RunResult) -> bool:
+    """True when nothing was tested because the tester itself failed (its model), not the site.
+    A client report says so in plain words instead of quoting the model server's address."""
+    return result.verdict == "error" and bool(_TESTER_REASON.search(result.reason))
 
 
 def environment_problem(result: RunResult) -> str:

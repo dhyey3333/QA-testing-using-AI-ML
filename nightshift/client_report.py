@@ -19,7 +19,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .defects import Defect, analyse, load_results
-from .outcome import BUG, ENV_ISSUE, FLAKY, TEST_OUTDATED, categorize
+from .outcome import BUG, ENV_ISSUE, FLAKY, TEST_OUTDATED, categorize, tester_problem
 from .report import reproduction
 from .result import RunResult
 from .spec import Spec
@@ -95,7 +95,8 @@ def client_report_html(results: list[RunResult], defects: list[Defect], run_dir:
                      "<small>Every passed test was checked against evidence quoted from the page.</small></div>")
 
     tiles = [(counts["pass"], "passed"), (bugs, "failed: a defect in the app"), (counts[FLAKY], "flaky: failed, then passed"),
-             (counts[ENV_ISSUE] + counts[TEST_OUTDATED], "not tested: site down, or the test needs updating")]
+             (counts[ENV_ISSUE] + counts[TEST_OUTDATED],
+              "not tested: site down, a testing-tool problem, or the test needs updating")]
     parts.append("<div class='tiles'>" + "".join(f"<div class='tile'><b>{n}</b><span>{escape(t)}</span></div>"
                                                  for n, t in tiles) + "</div>")
 
@@ -127,7 +128,8 @@ def client_report_html(results: list[RunResult], defects: list[Defect], run_dir:
     parts.append("<footer><p><b>How to read this.</b> PASSED: every expected result was found on the page, quoted "
                  "and checked. DEFECT: the app did something wrong; each defect lists how to reproduce it. FLAKY: "
                  "failed, then passed when run again. NOT TESTED: the site was unreachable or behind a bot check, "
-                 "or the test could not be carried out as written and needs updating.</p>"
+                 "the testing tool had a problem of its own, or the test could not be carried out as written and "
+                 "needs updating.</p>"
                  + (f"<p>Prepared by {escape(brand)}.</p>" if brand else "<p>Prepared with Nightshift QA.</p>") + "</footer>")
     return ("<!doctype html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n"
             "<meta name='viewport' content='width=device-width, initial-scale=1'>\n"
@@ -161,6 +163,10 @@ def _defect_detail(defect: Defect, specs: dict[str, Spec], issues: dict) -> str:
 def _plain(result: RunResult) -> str:
     if result.verdict == "pass":
         return "Every expected result was shown."
+    if tester_problem(result):
+        # The agency's own tooling failed. The client gets that in plain words, not a model server's
+        # address (found in an outside evaluation: "could not reach http://localhost:11434/v1").
+        return "Not tested this time: a problem in the testing tool, not in your site."
     reason = result.reason.removeprefix("environment: ")
     return f"{reason[:180]}" + ("…" if len(reason) > 180 else "")
 

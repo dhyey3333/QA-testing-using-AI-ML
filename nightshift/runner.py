@@ -42,7 +42,7 @@ from .locators import describe_target, resolve
 from .model import Model, ModelError, usage_snapshot
 from .observe import DEEP_JS, JPEG_QUALITY, Observation, block_ads, observe, screenshot, watch_form_validation
 from .cause import probable_cause
-from .outcome import categorize, environment_problem
+from .outcome import ENV_ISSUE, categorize, environment_problem
 from .prompts import Context, mask, typed_placeholders
 from .recording import Recording, RecordingStore
 from .report import write_spec_report
@@ -210,11 +210,22 @@ def run_with_retries(
 def _combine(attempts: list[RunResult]) -> RunResult:
     first = attempts[0]
     passed = next((a for a in attempts if a.verdict == "pass"), None)
+    # Attempts that tested nothing: the model or the site could not be reached. They say nothing
+    # about the app either way.
+    untested = [a for a in attempts if _tested_nothing(a)]
     if passed is not None:
         if first.mode in ("replay", "healed"):
             # The saved path failed but a fresh agent got through: the recording was stale,
             # not the app. The fresh run re-recorded it.
             passed.warnings.insert(0, f"the saved path failed ({first.reason}); a fresh agent passed and re-recorded it")
+            return passed
+        before = attempts[:next(i for i, a in enumerate(attempts) if a is passed)]
+        if all(_tested_nothing(a) for a in before):
+            # Found in an outside evaluation: the local model timed out on a first attempt, the retry
+            # passed, and the client report listed a "flaky" Low defect quoting the model's localhost
+            # address. Only the passing attempt tested the app, and it passed.
+            passed.warnings.insert(0, f"an earlier attempt could not test ({before[0].reason}); "
+                                      "a fresh attempt tested it and passed")
             return passed
         first.verdict = "flaky"
         first.reason = f"failed ({first.reason}), then passed on retry"
@@ -226,9 +237,18 @@ def _combine(attempts: list[RunResult]) -> RunResult:
     failed = [a for a in attempts if a.verdict == "fail"]
     if failed:
         primary = failed[0]
-        primary.reason = f"{primary.reason} (failed {len(failed)} of {len(attempts)} runs)"
+        tested = len(attempts) - len(untested)
+        note = f"failed {len(failed)} of {tested} runs"
+        if untested:
+            note += f"; {len(untested)} more could not test"
+        primary.reason = f"{primary.reason} ({note})"
         return primary
     return first
+
+
+def _tested_nothing(attempt: RunResult) -> bool:
+    """The attempt never reached the app: the model, the site or a gateway in front of it was down."""
+    return attempt.verdict != "pass" and (attempt.category or categorize(attempt)) == ENV_ISSUE
 
 
 def run_spec(
@@ -792,8 +812,7 @@ class _Run:
         self.result.checks = checks
         self.log("checked against the recorded evidence (no model call):")
         for check in checks:
-            proof = f' <- "{check.evidence[0]}"' if check.evidence else ""
-            self.log(f"   [ok] {check.expected}{proof}")
+            self.log(f"   [ok] {check.expected}{_proof(check.evidence)}")
         return "pass", "every expected result is shown on the page (recorded evidence re-checked, no model call)"
 
     def overrule(self, reason: str, observation: Observation, shot: bytes) -> tuple[str, str]:
@@ -833,9 +852,17 @@ class _Run:
         self.log(f"judge ({self.result.judge_ms / 1000:.1f}s):")
         for check in checks:
             mark = "ok" if check.holds else "NO"
-            proof = f' <- "{check.evidence[0]}"' if check.evidence else ""
-            self.log(f"   [{mark}] {check.expected}{proof}")
+            self.log(f"   [{mark}] {check.expected}{_proof(check.evidence)}")
         return verdict, reason
+
+
+def _proof(evidence: list[str]) -> str:
+    """Every quote a check rests on, for the log. Showing only the first was misleading: an
+    outside evaluation read "the total is £2.50 <- "Total (GBP)"" as a claim passed on a quote
+    without the amount, when the judge had also quoted "£2.50" and the code had checked it."""
+    if not evidence:
+        return ""
+    return " <- " + " + ".join(f'"{quote}"' for quote in evidence)
 
 
 def adopt_new_tab(new_tabs: list[Page], url: str, sink, js_errors: str = "fail") -> Page | None:
