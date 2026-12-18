@@ -422,6 +422,13 @@ class App:
             links = {"report": f"{base}/{spec_dir}/report.html"}
             if (Path(result.out_dir) / "bug.md").exists():
                 links["bug"] = f"{base}/{spec_dir}/bug.md"
+            if result.verdict in ("fail", "error"):
+                # The last screen the AI saw is the page the verdict is about ("the total reads $123.13"). A run whose
+                # pictures were cleaned away with its old files gets no link, never a broken picture.
+                shot = next((s.screenshot for s in reversed(result.steps)
+                             if s.screenshot and (Path(result.out_dir) / s.screenshot).exists()), None)
+                if shot:
+                    links["screenshot"] = f"{base}/{spec_dir}/{shot}"
             visual = {k: result.visual.get(k) for k in ("status", "what", "changed")} if result.visual else {}
             if result.visual.get("files", {}).get("sides"):
                 visual["picture"] = f"{base}/{spec_dir}/{result.visual['files']['sides']}"

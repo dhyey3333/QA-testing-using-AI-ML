@@ -1,0 +1,232 @@
+/* Nightshift QA: the page CSS the kit allows (inside visuals, the close's name, the comparison rows).
+   Everything else comes from system.css and the kit. */
+
+/* the client's own mark, the crescent, in the ink */
+.nx-logo { width: 22px; height: 22px; flex: none; }
+.nx-logo--sm { width: 14px; height: 14px; }
+/* the name set across the column: its width is about 5.85 times its size in Epilogue at this tracking;
+   the links sit under it, so its descenders get room instead of the kit's crop */
+.close__word { font-size: min(216px, calc((100vw - 2 * var(--gut)) / 5.85)); padding-bottom: .14em; }
+
+/* ---- the Nightshift QA window: one look for the hero, the steps and the cards ---- */
+.nx { --nx-ink: #26251e; --nx-muted: #6b6960; --nx-line: rgb(38 37 30 / .09); --nx-fill: #f3f2ef; --nx-bad: #b42318; --nx-warn: #8a4d05;
+  background: #fff; color: var(--nx-ink); border-radius: 12px; overflow: hidden; font: 400 13px/1.45 var(--font-text); text-align: left;
+  box-shadow: 0 0 0 1px rgb(38 37 30 / .12), 0 30px 60px -30px rgb(38 37 30 / .45); }
+.nx b { font-weight: 500; }
+.nx-bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--nx-line); color: var(--nx-muted); white-space: nowrap; overflow: hidden; }
+.nx-bar b { color: var(--nx-ink); }
+.nx-dots { display: flex; gap: 6px; } .nx-dots i { width: 10px; height: 10px; border-radius: 50%; background: #dcdad5; }
+.nx-sp { flex: 1; }
+.nx-mono { font-family: var(--font-mono); font-size: 12px; }
+.nx-body { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 400px; }
+.nx-tests { border-right: 1px solid var(--nx-line); padding: 8px; display: grid; align-content: start; gap: 2px; }
+.nx-test { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 1px 10px; padding: 7px 10px; border-radius: 8px; align-items: center; }
+.nx-test.is-on { background: var(--nx-fill); }
+.nx-test time { color: var(--nx-muted); font-family: var(--font-mono); font-size: 12px; }
+.nx-test > span:last-child { grid-column: 2 / -1; color: var(--nx-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-dot { width: 8px; height: 8px; border-radius: 50%; background: #b4b2ab; justify-self: center; }
+.nx-dot--bad { background: var(--nx-bad); }
+.nx-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 500; background: var(--nx-fill); color: var(--nx-ink); white-space: nowrap; }
+.nx-tag--bad { background: #fbe9e7; color: var(--nx-bad); }
+.nx-tag--warn { background: #fbf0dc; color: var(--nx-warn); }
+.nx-open { padding: 16px 20px; display: grid; align-content: start; gap: 10px; min-width: 0; }
+.nx-open h4, .nx-agent__h { margin: 0; font: 500 15px/1.35 var(--font-text); display: flex; align-items: center; gap: 10px; }
+.nx-agent__h { font-size: 14px; gap: 8px; }
+.nx-tool { color: var(--nx-muted); display: flex; align-items: center; gap: 8px; }
+.nx-tool::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent; flex: none; }
+.nx-verdict { border-left: 2px solid var(--nx-bad); padding: 8px 12px; background: #fdf6f5; border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.nx-q { font-family: var(--font-mono); font-size: 12px; background: #fff; border: 1px solid var(--nx-line); border-radius: 4px; padding: 1px 5px; }
+.nx-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.nx-acts { align-items: center; }
+/* a mock's actions: its main one in the page's own action blue, the second as a plain word */
+.nx-acts span { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: var(--r-btn, 6px); font-weight: 500; background: var(--p-action); color: #fff; }
+.nx-acts span + span { background: none; color: var(--nx-ink); padding: 0 4px; }
+.nx-acts img { width: 14px; height: 14px; }
+.nx-foot { display: flex; gap: 14px; color: var(--nx-muted); border-top: 1px solid var(--nx-line); padding: 10px 14px; }
+.hero__window .nx { width: min(880px, 100%); margin-inline: auto; }
+@media (max-width: 639px) {
+  .hero__window .nx-body { grid-template-columns: 1fr; min-height: 0; }
+  .hero__window .nx-tests, .hero__window .nx-hide, .hero__window .nx-tool, .hero__window .nx-foot { display: none; }
+}
+
+/* the app frame (sections-library.md, app-frame) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+.app .nx { box-shadow: none; border-radius: 0; }
+.nx-run { padding: 18px 22px; display: grid; gap: 14px; align-content: start; }
+.nx-run h4 { margin: 0; font: 500 16px/1.35 var(--font-text); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nx-meta { color: var(--nx-muted); display: flex; gap: 12px; flex-wrap: wrap; }
+.nx-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+.nx-kv { display: grid; gap: 12px; }
+.nx-kv dl { margin: 0; }
+.nx-kv dt { color: var(--nx-muted); font-size: 12px; } .nx-kv dd { margin: 0 0 8px; }
+.nx-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.nx-steps li { display: flex; gap: 8px; align-items: center; }
+.nx-steps i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font: 500 11px/1 var(--font-mono); font-style: normal; background: var(--nx-fill); color: var(--nx-muted); flex: none; }
+.nx-steps .is-bad i { background: var(--nx-bad); color: #fff; }
+/* the screenshot the run saved: a small drawn page of the store at the moment it failed */
+.nx-shot { border: 1px solid var(--nx-line); border-radius: 8px; overflow: hidden; background: #fbfbfa; }
+.nx-shot__bar { height: 24px; display: flex; align-items: center; gap: 5px; padding: 0 8px; background: #efeee9; }
+.nx-shot__bar i { width: 6px; height: 6px; border-radius: 50%; background: #d1cfc8; }
+.nx-shot__bar span { margin-left: 6px; font: 400 11px/1 var(--font-mono); color: var(--nx-muted); }
+.nx-shot__page { padding: 12px; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+.nx-shot__img { aspect-ratio: 1; border-radius: 6px; background: linear-gradient(160deg, #d9d4c7, #b9b2a1); }
+.nx-shot__page p { margin: 0 0 4px; font-size: 12px; }
+.nx-shot__size { display: flex; gap: 4px; margin: 6px 0 8px; } .nx-shot__size i { font: 400 11px/20px var(--font-text); font-style: normal; padding: 0 6px; border: 1px solid var(--nx-line); border-radius: 4px; }
+.nx-shot__size i.is-out { color: #8d897e; text-decoration: line-through; }
+.nx-shot__err { margin-top: 8px; border: 2px solid var(--nx-bad); border-radius: 6px; padding: 6px 8px; font-size: 12px; color: var(--nx-bad); }
+@media (max-width: 1279px) { .nx-grid2 { grid-template-columns: 1fr; } }
+
+/* the three steps' pictures (pinned-chapters) */
+.nx-card { width: min(460px, 100%); }
+.nx-form { padding: 16px 18px; display: grid; gap: 12px; }
+.nx-field { display: grid; gap: 4px; }
+.nx-field > span { font-size: 12px; color: var(--nx-muted); }
+/* the steps field numbers its lines like the app's own form */
+.nx-input ol { margin: 0; padding-left: 20px; list-style: decimal; }
+.nx-input { border: 1px solid rgb(38 37 30 / .16); border-radius: 6px; padding: 7px 10px; background: #fff; }
+.nx-input ol { margin: 0; padding-left: 18px; }
+.nx-browsers { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 18px 4px; }
+.nx-browsers span { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border: 1px solid var(--nx-line); border-radius: 8px; }
+.nx-browsers img { width: 18px; height: 18px; }
+.nx-rows { padding: 8px 18px 16px; display: grid; }
+.nx-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--nx-line); }
+.nx-rows > div:last-child { border-bottom: 0; }
+.nx-report { padding: 18px; display: grid; gap: 12px; }
+.nx-report__head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.nx-report__brand { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.nx-report__brand i { width: 22px; height: 22px; border-radius: 6px; background: var(--nx-ink); }
+.nx-sum { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* the four feature cards (cards.md) */
+#features .panel { --p-h: 336px; }
+.nx-fails .nx-test { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 14px; border-radius: 0; border-bottom: 1px solid var(--nx-line); }
+.nx-fails .nx-test > span:last-child { grid-column: 1 / -1; }
+.nx-look { padding: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.nx-look__tile { border: 1px solid var(--nx-line); border-radius: 8px; padding: 10px; display: grid; gap: 6px; }
+.nx-look__tile i { display: block; aspect-ratio: 4 / 3; border-radius: 4px; background: linear-gradient(160deg, #dcd7ca, #c2bba9); }
+.nx-look__tile .nx-ghost { color: #f4f3f0; }
+.nx-look__tile.is-flagged { box-shadow: 0 0 0 2px var(--nx-bad); }
+.nx-look__note { grid-column: 1 / -1; display: grid; gap: 4px; border-left: 2px solid var(--nx-bad); padding: 6px 10px; background: #fdf6f5; border-radius: 0 6px 6px 0; }
+@media (max-width: 1279px) { #features .panel { --p-h: 280px; } }
+@media (max-width: 639px) {
+  #features .panel { --p-h: 164px; }
+  /* a phone's failure list: three kinds by name, whole */
+  #features .nx-fails .nx-test:nth-of-type(n+4), #features .nx-fails .nx-test > span:not(.nx-tag) { display: none; }
+}
+
+/* how it compares: rows on the grid, each closed by a hairline */
+.cmp { margin-top: var(--s-7); }
+.cmp__row { border-bottom: 1px solid var(--line); padding: var(--s-4) 0; align-items: start; }
+.cmp__row > * { min-width: 0; }
+.cmp__head { font-weight: 500; }
+.cmp__row [role="rowheader"] { color: var(--muted); }
+@media (max-width: 639px) {
+  .cmp__head { display: none; }
+  .cmp__row [role="cell"]::before { content: attr(data-opt); display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .cmp__row [role="rowheader"] { color: var(--ink); font-weight: 500; }
+}
+
+/* the agent skill's transcript */
+.nx-chat { padding: 18px; display: grid; gap: 12px; }
+.nx-me { justify-self: end; max-width: 86%; background: var(--nx-fill); border-radius: 12px 12px 4px 12px; padding: 10px 12px; }
+.nx-agent { display: grid; gap: 8px; border: 1px solid var(--nx-line); border-radius: 12px; padding: 12px; }
+.nx-tools { display: flex; gap: 8px; align-items: center; color: var(--nx-muted); }
+.nx-tools img { width: 16px; height: 16px; }
+
+/* the agent skill's picture fills the rest of its screen beside the words */
+#skill .grid.fill > .frame { align-self: stretch; min-height: 420px; }
+@media (max-width: 639px) { #skill .grid.fill > .frame { min-height: 400px; } }
+
+/* on a phone the steps stand still (the moment's still state) and the section keeps its two screens */
+/* a phone shows each step's picture whole but short: the mock's buttons, the schedule's last rows and the
+   report's steps go, so the three steps fit the section's two screens */
+@media (max-width: 639px) {
+  #how .mo-pc__visual--lit { aspect-ratio: auto; padding: 12px; }
+  #how .nx-acts, #how .nx-rows > div:nth-child(n+3), #how .nx-report .nx-steps { display: none; }
+  #how[data-moment] { min-height: calc(2 * 100lvh); }
+}
+/* the plans stack on a tablet: two screens there */
+#pricing { --h: 1; --hm: 2; }
+/* a tablet keeps the three plans side by side, on one screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #pricing .grid > .card--plan { grid-column: auto / span 4; padding: var(--s-5); }
+  /* the figure on its own line, the period under it, so no price breaks mid-way */
+  #pricing .price { flex-wrap: wrap; column-gap: var(--s-2); row-gap: 0; }
+  #pricing .price .t-stat { font-size: 32px; }
+  #pricing .price > .muted:last-child { flex-basis: 100%; }
+}
+
+/* body text in the ink, 7:1 on the ground and on the features band */
+.hero--centred .hero__lead { color: var(--ink); }
+#features .card { --c-text: var(--ink); }
+/* the real tools a plan names, beside its line */
+.nx-ics { display: inline-flex; gap: 6px; vertical-align: -3px; margin-left: 4px; }
+.nx-ic { width: 24px; height: 24px; }
+.nx-ics { vertical-align: middle; }
+.card--plan .checks li { min-height: 28px; }
+
+/* the add-on prices under the plans */
+.nx-extras { margin-top: var(--s-6); }
+/* the FAQ's picture */
+.nx-secret { margin-top: var(--s-5); max-width: 460px; }
+.nx-ic24 { width: 24px; height: 24px; }
+@media (max-width: 639px) { #skill .grid.fill { flex: none; } #skill .grid.fill > .frame { min-height: 360px; } }
+/* a phone's open pane: the test, its reason and the screenshot it saved; the steps and actions are in the hero */
+@media (max-width: 639px) {
+  #bugs .nx-meta, #bugs .nx-kv, #bugs .nx-steps { display: none; }
+  #bugs .nx-run { padding: 16px; gap: 12px; }
+  #bugs .nx-shot__page { grid-template-columns: 64px minmax(0, 1fr); }
+}
+
+/* the open pane is the app's white page to its foot */
+.app > .app__pane--open { background: #fff; }
+.app > .app__pane--open::after { background: linear-gradient(rgb(255 255 255 / 0), #fff); }
+
+/* ---------------------------------------------------------------- the sub-pages */
+#pilot .pill { justify-self: start; }
+/* the pilot's offer as a spec card: the label above its value */
+.nx-rows--spec > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 11px 0; }
+.nx-rows--spec span { color: var(--nx-muted); font-size: 13px; }
+.nx-rows--spec b { font-weight: 400; font-size: 14px; line-height: 1.45; }
+.nx-week { display: grid; gap: var(--s-4); align-content: start; }
+.nx-week h3 { font: 500 var(--t-small, 14px)/1.3 var(--font-text); color: var(--muted); margin-bottom: var(--s-1); }
+/* each success target in its own left-aligned column, beside the metric and how it is measured */
+.nx-measure > li { grid-template-columns: minmax(0, 1fr) 200px; }
+.nx-measure .rows__value { white-space: normal; text-align: left; grid-row: 1 / span 2; }
+@media (max-width: 639px) { .nx-measure > li { grid-template-columns: minmax(0, 1fr); } .nx-measure .rows__value { grid-column: 1; grid-row: auto; } }
+.nx-ready-row { margin-top: var(--s-7); display: grid; gap: var(--s-4); }
+.nx-ready-row h3 { font: 500 var(--t-card, 18px)/1.3 var(--font-text); }
+.nx-ready { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+@media (max-width: 1023px) { .nx-ready { grid-template-columns: minmax(0, 1fr); } }
+/* a long legal text flows: it is a document, not a stack of screens */
+.doc { padding: calc(var(--nav) + var(--s-8, 64px)) 0 var(--s-9, 96px); }
+.doc__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-8, 64px); }
+.doc__head > * { max-width: 760px; }
+.doc__body { display: grid; gap: var(--s-4); }
+.doc__body > * { max-width: 720px; }
+.doc__body h2 { font: var(--display-weight) var(--t-h3, 28px)/1.2 var(--font-display); letter-spacing: -0.02em; margin-top: var(--s-6); }
+.doc__body ul { display: grid; gap: var(--s-3); padding-left: 20px; list-style: disc; }
+.doc__body code { font: 400 .9em var(--font-mono); background: var(--surface); padding: 1px 5px; border-radius: 4px; }
+.doc__body a { text-decoration: underline; text-underline-offset: 3px; }
+.doc__missing { justify-content: center; gap: var(--s-5); }
+.doc__missing > * { max-width: 760px; }
+@media (max-width: 639px) { .nx-hide-phone { display: none !important; } }
+@media (min-width: 640px) { main > section.nx-phone-only { display: none; } }

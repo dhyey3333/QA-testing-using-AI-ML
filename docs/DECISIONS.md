@@ -765,3 +765,22 @@ chosen) caught 2 of 2 with a clear report. What it found, and what changed (`tes
 - Geist and Geist Mono (SIL Open Font License, `static/fonts/OFL.txt`) are bundled from Vercel's `geist`
   npm package 1.10.0, two variable files of 70 KB each, served by the app itself: the page's CSP allows
   only its own origin, and no user's IP address goes to a font service.
+
+## D64. The website and the app sold as one product
+
+- On 2026-12-18 the website was rebuilt with the design-taste-frontend skill (its finish gate passed on the
+  first round, no waivers). The skill deals the look instead of choosing it by taste: palette
+  stone-blueprint (stone #dfdedb, ink #26251e, one blue #2456d6), Epilogue with JetBrains Mono, sharp
+  corners. The old indigo went: the skill counts it as violet, which it forbids.
+- Every claim on the page comes from what Nightshift really did: the bugs in the product window are ones
+  it found on public demo sites, the numbers are the benchmark's, the prices are the old page's. No
+  customer, quote or logo is invented; the tool icons (Chrome, Jira, Slack...) are the real ones, in a
+  "trademarks of their owners" line.
+- Only the files the pages load are committed (recorded in a browser, 38 files of the kit's 37 MB).
+  The pilot, privacy and 404 pages are built from the home page's head, nav and footer, with root links
+  (GitHub Pages serves 404.html at any path). The privacy text is unchanged.
+- The app takes the same stone, ink and blue as tokens in app.css. It keeps Geist: Epilogue would need a
+  new font download, and Geist reads better at the app's 13-14px.
+- A failed test on a run's page shows the page as the AI last saw it, beside the reason, full size on a
+  click. It is the last step's screenshot (the screen the verdict is about), only for fail and error, and
+  only when the file still exists, so a run whose pictures were cleaned up shows no broken picture.

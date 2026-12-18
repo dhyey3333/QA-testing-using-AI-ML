@@ -580,9 +580,12 @@ async function runDetail(section, slug, id) {
       <td class="status">${statusIcon(visualBad && t.verdict === "pass" ? "warn" : tone)}</td>
       <td class="test"><div class="cell-title">${testName(t.spec, several)}</div>
         <div class="muted small">${label}${t.category && t.verdict !== "pass" && sentence(t.category) !== label ? ` · ${esc(sentence(t.category))}` : ""}${t.mode === "replay" ? " · replayed, no AI" : ""}</div></td>
-      <td><div class="cause">${t.cause ? evidence(t.cause) : t.verdict === "pass" ? '<span class="muted">Every expected result was proven on the page</span>' : evidence(t.reason)}</div>
+      <td><div class="${t.links.screenshot ? "cause-shot" : ""}"><div>
+        <div class="cause">${t.cause ? evidence(t.cause) : t.verdict === "pass" ? '<span class="muted">Every expected result was proven on the page</span>' : evidence(t.reason)}</div>
         ${t.visual.status ? `<div class="visual-line ${visualBad ? "bad" : ""}">${icon("eye")}${esc(VISUAL[t.visual.status] || t.visual.status)}${t.visual.what && t.visual.status !== "visual bug" ? `: ${esc(t.visual.what)}` : ""}
-          ${t.visual.picture ? `<a href="${esc(t.visual.picture)}" target="_blank" rel="noopener">compare</a>` : ""}</div>` : ""}</td>
+          ${t.visual.picture ? `<a href="${esc(t.visual.picture)}" target="_blank" rel="noopener">compare</a>` : ""}</div>` : ""}</div>
+        ${t.links.screenshot ? `<a class="shot" href="${esc(t.links.screenshot)}" target="_blank" rel="noopener" title="Open the screenshot full size">
+          <img src="${esc(t.links.screenshot)}" alt="The page when this test failed" loading="lazy" width="240" height="150"></a>` : ""}</div></td>
       <td class="narrow"><div class="links">${linkButton(t.links.report, "Report", "file")}${linkButton(t.links.bug, "Bug report", "alert")}</div></td>
     </tr>`;
   }).join("");

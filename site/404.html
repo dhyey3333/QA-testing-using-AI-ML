@@ -1,27 +1,93 @@
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found | Nightshift QA</title>
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b0d14">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/assets/site.css?v=2026-12-18">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | Nightshift QA</title>
+<meta name="description" content="This page doesn't exist. Go back to the Nightshift QA home page or the free pilot.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nightshift QA">
+<meta property="og:title" content="Page not found | Nightshift QA">
+<meta property="og:description" content="This page doesn't exist.">
+<meta property="og:url" content="https://nightshift-qa.github.io/404.html">
+<meta property="og:image" content="https://nightshift-qa.github.io/share.jpg">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#dfdedb">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<style>
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-text: "Epilogue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/page.css">
 </head>
 <body>
-<main>
-  <div class="page-hero full">
-    <div class="wrap">
-      <a class="logo" href="/"><span class="logo-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>Nightshift QA</a>
-      <h1 class="spaced">This page doesn't exist</h1>
-      <p>The link may be old, or mistyped. Even our tester couldn't find it.</p>
-      <div class="ctas"><a class="btn" href="/">Back to the home page</a><a class="btn ghost" href="/pilot/">The free pilot</a></div>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo" href="/"><svg class="nx-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Nightshift QA</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="/#bugs">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Nightshift QA</p>
+              <a href="/#how">How it works<span>From a sentence to a nightly run</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">For AI agents</p>
+              <a href="/#skill">Free agent skill<span>The proof rule for your agent</span></a>
+              <a href="/pilot/">The 30-day pilot<span>One client project, four weeks</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/#features">Features</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://nightshift.taile6ca67.ts.net/">Log in</a>
+      <a class="btn btn--primary" href="/pilot/#apply">Start a free pilot</a>
     </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
+</header>
+<main id="main">
+  <section class="section" id="missing" aria-labelledby="missing-h">
+    <div class="wrap doc__missing">
+      <h1 id="missing-h">This page doesn't exist</h1>
+      <p class="t-lead">The link may be old, or mistyped. Even our tester couldn't find it.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="/">Back to the home page</a><a class="btn btn--secondary" href="/pilot/">See the free pilot</a></div>
+    </div>
+  </section>
 </main>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
 </body>
 </html>

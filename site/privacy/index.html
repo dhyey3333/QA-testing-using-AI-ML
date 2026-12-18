@@ -1,55 +1,90 @@
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy | Nightshift QA</title>
-  <meta name="description" content="What the Nightshift QA website and app store, what the AI sees, and how long data is kept.">
-  <link rel="canonical" href="https://nightshift-qa.github.io/privacy/">
-  <meta name="theme-color" content="#0b0d14">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/assets/site.css?v=2026-12-18">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy | Nightshift QA</title>
+<meta name="description" content="What the Nightshift QA website and app store, what the AI sees, and how long data is kept.">
+<link rel="canonical" href="https://nightshift-qa.github.io/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nightshift QA">
+<meta property="og:title" content="Privacy | Nightshift QA">
+<meta property="og:description" content="What the Nightshift QA website and app store, what the AI sees, and how long data is kept.">
+<meta property="og:url" content="https://nightshift-qa.github.io/privacy/">
+<meta property="og:image" content="https://nightshift-qa.github.io/share.jpg">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#dfdedb">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<style>
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-text: "Epilogue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/page.css">
 </head>
 <body>
-<svg width="0" height="0" class="sr" aria-hidden="true">
-  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
-</svg>
-
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="/" aria-label="Nightshift QA home"><span class="logo-mark"><svg class="icon"><use href="#i-moon"/></svg></span>Nightshift QA</a>
-    <nav class="nav" aria-label="Main">
-      <a href="/#how">How it works</a><a href="/#features">Features</a><a href="/#proof">Proof</a><a href="/#pricing">Pricing</a><a href="/pilot/">Pilot</a><a href="/#faq">FAQ</a>
-    </nav>
-    <div class="top-actions">
-      <a class="login" href="https://nightshift.taile6ca67.ts.net/">Log in</a>
-      <a class="btn small" href="/pilot/#apply">Start a free pilot</a>
-      <details class="menu">
-        <summary aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></summary>
-        <div class="panel">
-          <a href="/#how">How it works</a><a href="/#features">Features</a><a href="/#proof">Proof</a><a href="/#pricing">Pricing</a>
-          <a href="/pilot/">The pilot</a><a href="/#faq">FAQ</a><a href="https://nightshift.taile6ca67.ts.net/">Log in</a><a href="/pilot/#apply">Start a free pilot</a>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo" href="/"><svg class="nx-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Nightshift QA</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="/#bugs">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Nightshift QA</p>
+              <a href="/#how">How it works<span>From a sentence to a nightly run</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">For AI agents</p>
+              <a href="/#skill">Free agent skill<span>The proof rule for your agent</span></a>
+              <a href="/pilot/">The 30-day pilot<span>One client project, four weeks</span></a>
+            </div>
+          </div>
         </div>
-      </details>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/#features">Features</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://nightshift.taile6ca67.ts.net/">Log in</a>
+      <a class="btn btn--primary" href="/pilot/#apply">Start a free pilot</a>
     </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
-
-<main>
-  <div class="page-hero">
-    <div class="wrap">
-      <h1>Privacy</h1>
-      <p>What this website and the Nightshift QA app keep, what the AI sees, and for how long. Last updated 18 December 2026.</p>
+<main id="main">
+  <article class="doc" aria-labelledby="privacy-h">
+    <div class="wrap doc__head">
+      <h1 id="privacy-h">Privacy</h1>
+      <p class="t-lead">What this website and the Nightshift QA app keep, what the AI sees, and for how long. Last updated 18 December 2026.</p>
     </div>
-  </div>
-
-  <section>
-    <div class="wrap prose">
+    <div class="wrap doc__body">
       <h2>This website</h2>
       <p>These pages set no cookies and run no analytics or tracking scripts. They are hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security, as described in GitHub's privacy statement. The pages' font loads from Google Fonts, so Google receives your IP address when a page opens, as described in Google's privacy policy.</p>
 
@@ -74,25 +109,34 @@
       <h2>Contact</h2>
       <p>Questions or deletion requests: write to us through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSdZflJCFxvBzHOYCr6cB0Dy8Fd_9R6Boi6JBZhtKgrCUL5toQ/viewform" rel="noopener">contact form</a>.</p>
     </div>
-  </section>
+  </article>
 </main>
-
-<footer class="foot">
+<footer class="footer closing footer--statement" id="apply" aria-labelledby="close-h">
   <div class="wrap">
-    <div>
-      <a class="logo" href="/"><span class="logo-mark"><svg class="icon"><use href="#i-moon"/></svg></span>Nightshift QA</a>
-      <p>AI regression testing for QA agencies. Plain-English tests, run every night, with proof.</p>
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Try it on one client project</h2><p class="t-lead">Free for 30 days, no card. We set it up with you, and you keep the tests either way.</p></div>
+        <a class="btn btn--primary" href="/pilot/#apply">Start a free pilot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Nightshift QA</p>
     </div>
-    <div>
-      <h4>Product</h4>
-      <ul><li><a href="/#how">How it works</a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="https://agensi.io/skills/qa" rel="noopener">Free agent skill</a></li><li><a href="https://nightshift.taile6ca67.ts.net/">Log in</a></li></ul>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="/"><svg class="nx-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Nightshift QA</a>
+          <p class="footer__lede">AI regression testing for QA agencies, made in India.</p>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>Product</h3><ul><li><a href="/#how">How it works</a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#skill">Free agent skill</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="/pilot/">The 30-day pilot</a></li><li><a href="https://nightshift.taile6ca67.ts.net/">Log in</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Nightshift QA &nbsp; <a href="/privacy/">Privacy</a></span>
+        <span class="t-small">Product names and logos are trademarks of their owners</span>
+      </div>
     </div>
-    <div>
-      <h4>Company</h4>
-      <ul><li><a href="/pilot/">The 30-day pilot</a></li><li><a href="/pilot/#apply">Contact us</a></li><li><a href="/privacy/">Privacy</a></li></ul>
-    </div>
-    <div class="legal">© 2026 Nightshift QA · Made in India</div>
   </div>
 </footer>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
 </body>
 </html>

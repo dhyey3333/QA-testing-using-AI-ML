@@ -389,6 +389,45 @@ def test_a_runs_page_lists_each_test_with_its_visual_check_and_a_new_look_can_be
     assert (files.root / "visual" / "checkout@chromium-1280x800.png").read_bytes() == b"\x89PNG today"
 
 
+def _add_failed_test(files, run_id, spec, steps, verdict="fail"):
+    """Another test in _fake_run's run: it failed, with the screenshots its steps saved."""
+    folder = files.run_folder(run_id) / "20310105-020000"
+    test_dir = folder / spec
+    test_dir.mkdir()
+    for step in steps:
+        if step.get("screenshot"):
+            (test_dir / step["screenshot"]).write_bytes(b"\xff\xd8 " + step["screenshot"].encode())
+    result = {"spec": spec, "url": "https://shop.test/", "model": "m", "verdict": verdict, "out_dir": str(test_dir),
+              "reason": 'not shown: the total reads "$123.13"', "steps": steps, "checks": []}
+    (test_dir / "result.json").write_text(json.dumps(result), encoding="utf-8")
+    summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
+    summary.append({"spec": spec, "verdict": verdict, "out_dir": str(test_dir)})
+    (folder / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
+
+
+def test_a_failed_test_shows_the_page_as_it_was_when_the_test_failed(hosted):
+    admin = client(hosted, ADMIN)
+    slug = admin.post("/api/projects", json={"client": "Acme"}).json()["project"]["slug"]
+    run_id, files = _fake_run(hosted, slug)
+    _add_failed_test(files, run_id, "pay", [
+        {"index": 1, "action": {"kind": "click", "id": 4}, "description": 'click [4] "Pay"', "screenshot": "step-01.jpg"},
+        {"index": 2, "action": {"kind": "fail", "reason": "wrong total"}, "description": "FAIL: wrong total",
+         "screenshot": "step-02.jpg"},
+        {"index": 3, "action": None, "description": "the reply could not be used"},  # no screenshot: skipped
+    ])
+    _add_failed_test(files, run_id, "login", [  # its picture was cleaned away with an old run's files
+        {"index": 1, "action": {"kind": "fail"}, "description": "FAIL", "screenshot": "step-01.jpg"}], verdict="error")
+    (files.run_folder(run_id) / "20310105-020000" / "login" / "step-01.jpg").unlink()
+
+    tests = {t["spec"]: t for t in admin.get(f"/api/projects/{slug}/runs/{run_id}").json()["tests"]}
+    shot = tests["pay"]["links"]["screenshot"]
+    assert shot.endswith("/pay/step-02.jpg")  # the last screen the AI saw: the page the verdict is about
+    assert admin.get(shot).content == b"\xff\xd8 step-02.jpg"
+    assert client(hosted).get(shot).status_code == 401  # only for people logged in to the workspace
+    assert "screenshot" not in tests["checkout"]["links"]  # it passed
+    assert "screenshot" not in tests["login"]["links"]  # no file, no broken picture
+
+
 def test_a_runs_test_case_sheet_can_be_downloaded_and_sent_to_jira(hosted):
     from nightshift.defects import load_results
     from nightshift.spec import Spec

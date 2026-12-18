@@ -11,3 +11,7 @@ runs/
 # the hosted app's local data: database, client tests, secrets, reports
 hosted-data/
 hosted-backups/
+
+# design-taste-frontend working files: gate history and check screenshots (not part of the site)
+site/.taste-skill/
+site/shots/
